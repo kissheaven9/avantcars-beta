@@ -29,13 +29,18 @@ function renderCars() {
     const date = fmtAvailDate(c);
     return `
     <a class="car-card" href="fahrzeug.html?id=${c.id}">
-      <div class="car-media" style="background:linear-gradient(160deg,#f2f3f5 0%,#e2e5e8 100%)">
+      <div class="car-media">
         <span class="badge ${badge.cls}">${t(badge.key)}${date && badge.cls === "badge-soon" ? " · " + date : ""}</span>
         ${carSilhouette(c.palette[0])}
       </div>
       <div class="car-body">
+        <div class="chips-mini">
+          <span>${c.power} ${t("spec.power")}</span>
+          <span>${c.accel}</span>
+          <span>${c.fuel[LANG]}</span>
+        </div>
         <div class="car-name">${c.name[LANG]}</div>
-        <div class="car-specs">${c.subtitle[LANG]} · ${c.power} ${t("spec.power")} · ${c.fuel[LANG]}</div>
+        <div class="car-sub">${c.subtitle[LANG]}</div>
         <div class="car-price-row">
           <div class="car-price">${t("cars.from")} ${c.price.toLocaleString(LANG === "ru" ? "ru-RU" : "de-DE")} <small>${t("cars.month")}</small></div>
           <div class="car-deposit">${t("cars.deposit")}: ${c.deposit.toLocaleString("de-DE")} €</div>
@@ -43,6 +48,11 @@ function renderCars() {
       </div>
     </a>`;
   }).join("");
+}
+
+function renderStage() {
+  const el = document.getElementById("stageCar");
+  if (el) el.innerHTML = carSilhouette(CARS[0].palette[0]);
 }
 
 function fillCarSelect() {
@@ -139,7 +149,8 @@ function renderDetail() {
     <div class="crumbs"><a href="index.html#cars">${t("detail.back")}</a></div>
     <div class="detail-grid">
       <div>
-        <div class="detail-media" style="background:linear-gradient(160deg,#f2f3f5 0%,#dfe2e6 100%)">
+        <div class="detail-media">
+          <div class="ghost">${c.name[LANG].split(" ")[0].toUpperCase()}</div>
           ${carSilhouette(c.palette[0])}
         </div>
         <div class="specs-grid">
@@ -186,6 +197,7 @@ function onLangChange() {
 
 document.addEventListener("DOMContentLoaded", () => {
   applyI18n();
+  renderStage();
   renderCars();
   fillCarSelect();
   renderDetail();
