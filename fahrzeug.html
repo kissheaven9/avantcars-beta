@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AvantCars — Fahrzeug (Beta)</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=1">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-in">
+    <a class="logo" href="index.html">AVANT<span>CARS</span></a>
+    <nav class="nav" id="nav">
+      <a href="index.html#cars" data-i18n="nav.cars"></a>
+      <a href="index.html#how" data-i18n="nav.how"></a>
+      <a href="index.html#faq" data-i18n="nav.faq"></a>
+      <a href="index.html#gewerbe" data-i18n="nav.gewerbe"></a>
+      <a href="#lead" data-i18n="nav.contact"></a>
+    </nav>
+    <div class="lang">
+      <button data-lang="de" onclick="setLang('de')">DE</button>
+      <button data-lang="ru" onclick="setLang('ru')">RU</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<section class="detail-hero">
+  <div class="container" id="detail"></div>
+</section>
+
+<!-- Заявка -->
+<section id="lead">
+  <div class="container">
+    <h2 data-i18n="form.title"></h2>
+    <div class="form-card" style="margin-top:26px">
+      <form id="leadForm">
+        <div class="form-row">
+          <div class="seg">
+            <button class="active" type="button" data-i18n="form.type.p"></button>
+            <button type="button" data-i18n="form.type.g"></button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label data-i18n="form.name"></label>
+          <input type="text" required>
+        </div>
+        <div class="form-row">
+          <label data-i18n="form.channel"></label>
+          <div style="display:flex;gap:10px">
+            <select style="max-width:150px">
+              <option>WhatsApp</option>
+              <option>Telegram</option>
+              <option>Tel.</option>
+              <option>E-Mail</option>
+            </select>
+            <input type="text" data-i18n-ph="form.channel.ph" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <label data-i18n="form.car"></label>
+          <select id="formCar"></select>
+        </div>
+        <div class="form-row">
+          <label data-i18n="form.comment"></label>
+          <textarea rows="2"></textarea>
+        </div>
+        <label class="consent">
+          <input type="checkbox" required>
+          <span data-i18n="form.consent"></span>
+        </label>
+        <button class="btn btn-primary" type="submit" style="width:100%" data-i18n="form.submit"></button>
+        <p class="form-note" data-i18n="form.note"></p>
+      </form>
+      <div class="success" id="formSuccess">
+        <div class="big">✓</div>
+        <h3 data-i18n="form.ok.t"></h3>
+        <p data-i18n="form.ok.p"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-in">
+      <div class="logo">AVANT<span>CARS</span></div>
+      <div class="footer-links"><span data-i18n="footer.legal"></span></div>
+    </div>
+    <div class="footer-beta" data-i18n="footer.beta"></div>
+  </div>
+</footer>
+
+<button class="chat-fab" id="chatFab" aria-label="Chat">✦</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <b data-i18n="chat.name"></b>
+    <span data-i18n="chat.role"></span>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg msg-bot" data-i18n="chat.hello"></div>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" data-i18n-ph="chat.ph">
+    <button id="chatSend" data-i18n="chat.send"></button>
+  </div>
+</div>
+
+<script src="assets/js/i18n.js?v=1"></script>
+<script src="assets/js/data.js?v=1"></script>
+<script src="assets/js/app.js?v=1"></script>
+</body>
+</html>
